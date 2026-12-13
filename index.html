@@ -89,26 +89,6 @@ dialog iframe{width:100%;aspect-ratio:16/9;border:0;display:block;border-radius:
 .ext{position:absolute;left:0;top:calc(100% + 10px);color:#fff;font-size:.9rem}
 .close{position:absolute;top:-50px;right:0;z-index:2;background:#fff;color:var(--forest);border:0;border-radius:50%;width:40px;height:40px;font-size:1.4rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 
-/* Carrousel des tarifs */
-.carousel{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.8rem .2rem 1rem;margin-top:1.6rem;max-width:780px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.carousel::-webkit-scrollbar{display:none}
-.carousel .card{flex:0 0 min(350px,84%);scroll-snap-align:start;display:flex;flex-direction:column}
-.carousel .card .btn{margin-top:auto;text-align:center}
-.carousel .card.pop{border:2px solid var(--emerald)}
-.price{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--forest);margin:.3rem 0}
-.price small{display:block;font-size:.88rem;color:var(--muted);font-weight:500;font-family:var(--text)}
-.card ul{list-style:none;padding:0;margin:.8rem 0 1.3rem;color:var(--muted);font-size:.95rem}
-.card li{padding-left:1.5rem;position:relative;margin-bottom:.35rem}
-.card li::before{content:"✓";position:absolute;left:0;color:var(--emerald);font-weight:700}
-.ctrl{display:flex;align-items:center;gap:1rem;margin-top:.4rem}
-.arrow{width:44px;height:44px;border-radius:50%;border:2px solid var(--forest);background:transparent;color:var(--forest);font-size:1.3rem;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
-.arrow:disabled{opacity:.3;cursor:default}
-@media(hover:hover){.arrow:not(:disabled):hover{background:var(--forest);color:#fff}}
-.dots{display:flex;gap:.5rem}
-.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .25s}
-.dot[aria-current="true"]{background:var(--emerald);width:26px;border-radius:6px}
-.note{color:var(--muted);font-size:.9rem;margin-top:1.2rem}
-
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem;margin-top:2.2rem;counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;border-top:3px solid var(--emerald);padding-top:1rem}
 .steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:2rem;color:var(--emerald);display:block}
@@ -177,7 +157,6 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     <nav>
       <a href="#portfolio">Portfolio</a>
       <a href="#prestations">Prestations</a>
-      <a href="#tarifs">Tarifs</a>
       <a href="#apropos">À propos</a>
       <a class="btn" href="#contact">Devis gratuit</a>
     </nav>
@@ -187,7 +166,7 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 <main>
 <section id="accueil" class="hero">
   <div class="wrap">
-    <h1>Donnez vie à vos vidéos, marquez les esprits.</h1>
+    <h1>Donnez vie à vos vidéos. Marquez les esprits.</h1>
     <p class="lead">Montage vidéo professionnel pour entreprises, créateurs et marques. Transformons vos images en vidéos captivantes qui valorisent votre activité.</p>
     <div class="cta">
       <a class="btn" href="#portfolio">Découvrir mes réalisations</a>
@@ -206,7 +185,7 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 <section id="portfolio" class="sage">
   <div class="wrap">
     <h2 class="rv">Réalisations</h2>
-    <p class="lead rv">Cliquez sur une vidéo pour la regarder directement ici.</p>
+    <p class="lead rv">Clique sur une vidéo pour la regarder directement ici.</p>
     <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
     <div class="films" id="films"></div>
     <div id="admin">
@@ -225,22 +204,8 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 <section id="prestations">
   <div class="wrap">
     <h2 class="rv">Ce que je fais pour vous</h2>
-    <p class="lead rv">Vous avez vos images : je les transforme en vidéo propre, claire et professionnelle.</p>
+    <p class="lead rv">Tu as tes images : je les transforme en vidéo propre, claire et efficace.</p>
     <div class="grid" id="services"></div>
-  </div>
-</section>
-
-<section id="tarifs" class="sage">
-  <div class="wrap">
-    <h2 class="rv">Tarifs</h2>
-    <p class="lead rv">Prix indicatifs. Fais glisser les cartes ou utilise les flèches.</p>
-    <div class="carousel" id="carousel" tabindex="0" aria-label="Forfaits"></div>
-    <div class="ctrl">
-      <button class="arrow" id="prev" type="button" aria-label="Forfait précédent">←</button>
-      <div class="dots" id="dots"></div>
-      <button class="arrow" id="next" type="button" aria-label="Forfait suivant">→</button>
-    </div>
-    <p class="note">Le devis final dépend de la durée et du nombre de plans.</p>
   </div>
 </section>
 
@@ -249,9 +214,9 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     <h2 class="rv">Comment ça se passe</h2>
     <ol class="steps rv">
       <li><h3>Échange</h3><p>On définit l'objectif, le public et la durée de la vidéo.</p></li>
-      <li><h3>Envoi des rushes</h3><p>Vous m'envoyez vos images, votrd logo et votre musique éventuelle.</p></li>
-      <li><h3>Première version</h3><p>Je monte et vous recevez un lien pour la visionner.</p></li>
-      <li><h3>Retouches et livraison</h3><p>Je corrige selon vos retours puis je livre dans les formats voulus.</p></li>
+      <li><h3>Envoi des rushes</h3><p>Tu m'envoies tes images, ton logo et ta musique éventuelle.</p></li>
+      <li><h3>Première version</h3><p>Je monte et tu reçois un lien pour la visionner.</p></li>
+      <li><h3>Retouches et livraison</h3><p>Je corrige selon tes retours puis je livre dans les formats voulus.</p></li>
     </ol>
   </div>
 </section>
@@ -261,7 +226,7 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     <div class="rv">
       <div class="who"><img data-logo alt="" onerror="this.style.display='none'"><h2 style="margin:0">À propos</h2></div>
       <p data-about></p>
-      <a class="btn" href="#contact">Parlons de votre projet</a>
+      <a class="btn" href="#contact">Parlons de ton projet</a>
     </div>
     <div class="why rv">
       <h3>Pourquoi choisir <span data-cfg="nom">Cemax Editing</span> ?</h3>
@@ -281,9 +246,9 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
   <div class="wrap">
     <h2 class="rv">Questions fréquentes</h2>
     <div class="rv">
-      <details><summary>Combien coûte un montage ?</summary><p>Cela dépend de la durée, du nombre de plans et des options. Regardez les forfaits ou envoyez-moi votee projet : le devis est gratuit.</p></details>
+      <details><summary>Combien coûte un montage ?</summary><p>Cela dépend de la durée, du nombre de plans et des options. Envoie-moi ton projet : le devis est gratuit.</p></details>
       <details><summary>Quel délai prévoir ?</summary><p>En général quelques jours pour une première version. Je confirme le délai exact dans le devis.</p></details>
-      <details><summary>Comment j'envoie mes images ?</summary><p>Par lien de transfert (Drive, WeTransfer…). Je m'adapte à ce qui est le plus simple pour toi.</p></details>
+      <details><summary>Comment je t'envoie mes images ?</summary><p>Par lien de transfert (Drive, WeTransfer…). Je m'adapte à ce qui est le plus simple pour toi.</p></details>
       <details><summary>Combien de modifications sont possibles ?</summary><p>Des retouches sont incluses après la première version. Le nombre est précisé dans le devis.</p></details>
     </div>
   </div>
@@ -292,18 +257,18 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 <section id="contact" class="contact">
   <div class="wrap">
     <h2 class="rv">Demander un devis gratuit</h2>
-    <p class="lead rv">Décrivez votre projet, je vous réponds avec un devis.</p>
+    <p class="lead rv">Décris ton projet, je te réponds avec un devis.</p>
     <div class="cgrid rv">
       <form id="form">
-        <label>Nom<input name="n" required autocomplete="name"></label>
-        <label>Adresse e-mail<input name="e" type="email" required autocomplete="email"></label>
-        <label>Type de montage<select name="t" id="type"></select></label>
-        <label>Description du projet<textarea name="m" rows="5" required placeholder="Durée, style, date souhaitée…"></textarea></label>
+        <label>Ton nom<input name="nom" required autocomplete="name"></label>
+        <label>Ton adresse e-mail<input name="email" type="email" required autocomplete="email"></label>
+        <label>Type de montage<select name="type" id="type"></select></label>
+        <label>Description du projet<textarea name="message" rows="5" required placeholder="Durée, style, date souhaitée…"></textarea></label>
         <button class="btn" type="submit">Envoyer ma demande</button>
         <p class="status" id="status" role="status"></p>
       </form>
       <div class="direct">
-        <div class="box"><p>Par e-mail</p><a id="mailLink" href="#"></a></div>
+        <div class="box"><p>Par e-mail</p><b id="mailTxt"></b><br><br><a class="btn alt" id="mailLink" href="#" target="_blank" rel="noopener">Écrire avec Gmail</a> <button class="btn alt" type="button" id="copyMail">Copier l'adresse</button></div>
         <div class="box"><p>Sur Discord</p><b id="discord"></b><br><br><button class="btn alt" type="button" id="copyDiscord">Copier mon pseudo</button></div>
       </div>
     </div>
@@ -320,6 +285,10 @@ const CONFIG = {
   nom: "Cemax Editing",
   email: "cemaxoffyt@gmail.com",
   discord: "cemax_off",
+  /* Pour recevoir les demandes du formulaire directement dans ta boîte mail :
+     crée un formulaire gratuit sur formspree.io et colle ici son adresse (https://formspree.io/f/xxxxxxxx).
+     Laisse vide pour ouvrir Gmail à la place. */
+  formUrl: "https://formspree.io/f/mpprdlld",
   logo: "https://cemaxoff.github.io/CemaxEditing/icon.png"
 };
 
@@ -334,35 +303,29 @@ const VIDEOS = [
 const SERVICES = [
   ["Montage vidéo","Choix des meilleurs plans, rythme, transitions, musique et voix off."],
   ["Étalonnage","Des couleurs cohérentes et soignées pour une image professionnelle."],
-  ["Motion design","Titres animés, logo animé, bandeaux et habillage à vos couleurs."],
+  ["Motion design","Titres animés, logo animé, bandeaux et habillage à tes couleurs."],
   ["Sous-titres","Sous-titres dynamiques pour regarder sans le son."],
   ["Publicités","Vidéos courtes et percutantes pour vendre un produit ou un service."],
   ["Réseaux sociaux","Formats verticaux pour YouTube Shorts, TikTok et Instagram."]
 ];
 
-/* Prix indicatifs : MODIFIE-LES avec tes vrais tarifs. Ajoute autant de forfaits que tu veux. */
-const PRICES = [
-  { nom:"Essentiel", type:"Montage vidéo", prix:"À partir de 2 €", sous:"vidéo courte", liste:["Jusqu'à 1 min","Montage + musique","1 retouche"] },
-  { nom:"Pro", type:"Montage vidéo", prix:"À partir de 5 €", sous:"vidéo standard", liste:["Jusqu'à 5 min","Étalonnage + sous-titres","Motion design simple","5 retouches"], pop:true },
-  { nom:"Sur mesure", type:"Autre", prix:"Sur devis", sous:"projet complet", liste:["Aftermovie, publicité…","Motion design avancé","Retouches adaptées"] }
-];
-
-const ABOUT = "Je m'appelle Cemax, monteur vidéo passionné. Je transforme vos images en vidéos dynamiques et soignées, pour les entreprises comme pour les créateurs. J’ai notamment monté des vidéos pour deux chaînes YouTube et je suis encore le monteur d’une, je suis jeune mais déjà plus de 3 ans d'expérience dans le domaine. Si vous me choisissez vous ne le regretterez pas et m’aiderez énormément.";
+const ABOUT = "Je m'appelle Cemax, monteur vidéo passionné. Je transforme tes images en vidéos dynamiques et soignées, pour les entreprises comme pour les créateurs. Modifie ce texte pour raconter ton parcours, ton expérience et les logiciels que tu utilises.";
 const WHY = ["Montage soigné, rythme travaillé","Communication simple et réponse rapide","Devis gratuit et prix clairs","Retouches incluses après la première version"];
 
 /* Avis clients : ajoute de vrais avis pour afficher la section.
    Exemple : { texte:"Super travail !", auteur:"Nom, activité" } */
-const AVIS = [
-  { texte:"Il est encore mon monteur et le restera pendant longtemps je pense.", auteur:"Thibault_Gaming, YouTuber")
-];
+const AVIS = [];
 /* ============ FIN ============ */
 
 document.documentElement.classList.add("js");
+addEventListener("error", () => document.documentElement.classList.remove("js"));
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 document.querySelectorAll('[data-cfg="nom"]').forEach(e => e.textContent = CONFIG.nom);
 document.querySelectorAll("[data-logo]").forEach(i => i.src = CONFIG.logo);
-$("mailLink").href = "mailto:" + CONFIG.email; $("mailLink").textContent = CONFIG.email;
+const gmail = (su, body) => "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONFIG.email) + "&su=" + encodeURIComponent(su || "") + "&body=" + encodeURIComponent(body || "");
+$("mailTxt").textContent = CONFIG.email;
+$("mailLink").href = gmail("Demande de devis montage vidéo", "");
 $("discord").textContent = CONFIG.discord;
 $("year").textContent = new Date().getFullYear();
 document.querySelector("[data-about]").textContent = ABOUT;
@@ -376,32 +339,6 @@ SERVICES.forEach(s => {
 typeSel.append(new Option("Autre", "Autre"));
 WHY.forEach(w => $("why").append(el("li",null,w)));
 if (AVIS.length){ $("avis").hidden = false; AVIS.forEach(a => { const c = el("div","card rv quote"); c.append(el("p",null,"“" + a.texte + "”"), el("span",null,a.auteur)); $("reviews").append(c); }); }
-
-/* Carrousel des tarifs */
-const car = $("carousel"), prev = $("prev"), next = $("next"), dots = $("dots");
-PRICES.forEach((p, i) => {
-  const c = el("div","card" + (p.pop ? " pop" : ""));
-  const ul = el("ul"); p.liste.forEach(x => ul.append(el("li",null,x)));
-  const pr = el("div","price",p.prix); if (p.sous) pr.append(el("small",null,p.sous));
-  const a = el("a","btn" + (p.pop ? "" : " alt"),"Demander ce forfait"); a.href = "#contact";
-  a.addEventListener("click", () => { if ([...typeSel.options].some(o => o.value === p.type)) typeSel.value = p.type; });
-  c.append(el("h3",null,p.nom), pr, ul, a); car.append(c);
-  const d = el("button","dot"); d.type = "button"; d.setAttribute("aria-label","Forfait " + (i+1));
-  d.addEventListener("click", () => goTo(i)); dots.append(d);
-});
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function goTo(i){ const c = car.children[Math.max(0, Math.min(PRICES.length-1, i))]; car.scrollTo({ left:c.offsetLeft - car.offsetLeft, behavior: reduce ? "auto" : "smooth" }); }
-function idx(){ let best = 0, d = 1e9; [...car.children].forEach((c,i) => { const x = Math.abs(c.offsetLeft - car.offsetLeft - car.scrollLeft); if (x < d){ d = x; best = i; } }); return best; }
-function sync(){
-  const i = idx(), end = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4;
-  [...dots.children].forEach((d,k) => d.setAttribute("aria-current", String(k === (end ? PRICES.length-1 : i))));
-  prev.disabled = car.scrollLeft <= 4; next.disabled = end;
-}
-prev.addEventListener("click", () => goTo(idx() - 1));
-next.addEventListener("click", () => goTo(idx() + 1));
-car.addEventListener("scroll", () => requestAnimationFrame(sync), { passive:true });
-car.addEventListener("keydown", e => { if (e.key === "ArrowRight"){ e.preventDefault(); goTo(idx()+1); } if (e.key === "ArrowLeft"){ e.preventDefault(); goTo(idx()-1); } });
-addEventListener("resize", sync); sync();
 
 /* Vidéos */
 function parse(url){
@@ -479,13 +416,25 @@ if (admin){
 }
 render();
 
-/* Formulaire : ouvre l'application mail avec le message prérempli */
+/* Formulaire */
 $("form").addEventListener("submit", e => {
   e.preventDefault();
-  const f = e.target;
-  const body = "Nom : " + f.n.value + "\nE-mail : " + f.e.value + "\nType de montage : " + f.t.value + "\n\n" + f.m.value;
-  location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Demande de devis : " + f.t.value) + "&body=" + encodeURIComponent(body);
-  $("status").textContent = "Ton application mail s'ouvre : il ne reste qu'à envoyer le message.";
+  const f = e.target, st = $("status"), fd = new FormData(f);
+  const sujet = "Demande de devis : " + fd.get("type");
+  if (CONFIG.formUrl){
+    st.textContent = "Envoi en cours…";
+    fetch(CONFIG.formUrl, { method:"POST", headers:{ Accept:"application/json" }, body:fd })
+      .then(r => { if (!r.ok) throw 0; f.reset(); st.textContent = "Merci ! Ta demande est bien envoyée, je te réponds vite."; })
+      .catch(() => { st.textContent = "L'envoi a échoué. Écris-moi directement par e-mail ou sur Discord."; });
+  } else {
+    const body = "Nom : " + fd.get("nom") + "\nE-mail : " + fd.get("email") + "\nType de montage : " + fd.get("type") + "\n\n" + fd.get("message");
+    window.open(gmail(sujet, body), "_blank", "noopener");
+    st.textContent = "Gmail s'ouvre dans un nouvel onglet : il ne reste qu'à cliquer sur Envoyer.";
+  }
+});
+$("copyMail").addEventListener("click", () => {
+  const done = () => { $("copyMail").textContent = "Adresse copiée ✓"; };
+  if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.email).then(done).catch(() => {}); else done();
 });
 $("copyDiscord").addEventListener("click", () => {
   const done = () => { $("copyDiscord").textContent = "Pseudo copié ✓"; };
