@@ -3,21 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Montage vidéo pour entreprises et créateurs | Cemax Editing</title>
-<meta name="description" content="Montage vidéo pour entreprises et créateurs : montage, étalonnage, sous-titres, formats verticaux. Devis gratuit.">
-<meta property="og:title" content="Montage vidéo pour entreprises et créateurs">
-<meta property="og:description" content="Vos vidéos montées avec rythme et précision. Devis gratuit.">
+<title>Cemax Editing | Montage vidéo pour entreprises et créateurs</title>
+<meta name="description" content="Montage vidéo professionnel pour entreprises, créateurs et marques : montage, étalonnage, motion design, sous-titres. Devis gratuit.">
+<meta property="og:title" content="Cemax Editing | Donnez vie à vos vidéos">
+<meta property="og:description" content="Montage vidéo professionnel pour entreprises, créateurs et marques. Devis gratuit.">
 <meta property="og:type" content="website">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/jpeg" href="https://cemaxoff.github.io/CemaxEditing/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --forest:#123524; --emerald:#1c8a5a; --moss:#5f8a3c; --lime:#c9e86b;
-  --sage:#eaf1e4; --paper:#f7faf4; --ink:#14221a; --muted:#51665a; --line:#cddbc6;
-  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
-  --text:"Figtree","Segoe UI",system-ui,sans-serif;
-}
+:root{--forest:#123524;--emerald:#1c8a5a;--moss:#5f8a3c;--lime:#c9e86b;--sage:#eaf1e4;--paper:#f7faf4;--ink:#14221a;--muted:#51665a;--line:#cddbc6;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--text:"Figtree","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--text);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
@@ -25,213 +23,295 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--emerald);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
 h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em}
-h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:14ch}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:15ch}
 h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;margin-bottom:.6rem}
-h3{font-size:1.25rem;font-weight:800;margin-bottom:.4rem}
-section{padding:4.5rem 0}
-.lead{color:var(--muted);max-width:56ch;font-size:1.1rem}
+h3{font-size:1.2rem;font-weight:800;margin-bottom:.4rem}
+section{padding:4.5rem 0;scroll-margin-top:64px}
+.lead{color:var(--muted);max-width:58ch;font-size:1.1rem}
+.sage{background:var(--sage)}
 
 header{position:sticky;top:0;z-index:20;background:rgba(247,250,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-.logo{font-family:var(--display);font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--forest)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--forest)}
+.logo img{width:34px;height:34px;border-radius:9px;object-fit:cover;background:var(--forest)}
 nav{display:flex;gap:1.4rem;align-items:center}
-nav a{text-decoration:none;font-weight:500;font-size:.95rem}
-nav a:hover{color:var(--emerald)}
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-block;background:var(--forest);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;border:2px solid var(--forest);cursor:pointer;box-shadow:0 0 0 rgba(18,53,36,0);transition:transform .2s ease,box-shadow .2s ease,color .25s ease}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;transition:color .2s}
+nav a:not(.btn):hover{color:var(--emerald)}
+@media(max-width:860px){nav a:not(.btn){display:none}}
+
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-block;background:var(--forest);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;border:2px solid var(--forest);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,color .25s ease}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--emerald);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
 .btn.alt{background:transparent;color:var(--forest)}
 .btn.alt::before{background:var(--forest)}
-.btn:active{transform:scale(.96);box-shadow:none}
-@media(hover:hover){
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(18,53,36,.22)}
-  .btn:hover::before{transform:scaleX(1)}
-  .btn.alt:hover{color:#fff}
-  .film:hover .play{transform:scale(1.12)}
-}
-.play{transition:transform .2s ease}
-@media(prefers-reduced-motion:reduce){
-  .btn,.btn::before,.play{transition:none}
-  .btn:hover,.btn:active{transform:none}
-}
-@media(max-width:720px){nav a:not(.btn){display:none}}
+.btn:active{transform:scale(.96)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(18,53,36,.22)}.btn:hover::before{transform:scaleX(1)}.btn.alt:hover{color:#fff}}
 
-/* Hero : une vraie timeline de montage */
 .hero{padding:4rem 0 3rem;background:linear-gradient(var(--sage),var(--paper))}
-.hero p{margin:1.2rem 0 1.8rem}
+.hero .lead{margin:1.2rem 0 1.8rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap}
 .timeline{margin-top:3rem;background:var(--forest);border-radius:18px;padding:1.2rem 1.2rem 1.4rem;position:relative;overflow:hidden}
 .ruler{display:flex;justify-content:space-between;color:#9fc7b0;font-size:.75rem;margin-bottom:.7rem;font-variant-numeric:tabular-nums}
 .track{height:34px;margin-bottom:8px;position:relative;background:rgba(255,255,255,.06);border-radius:8px}
 .clip{position:absolute;top:3px;bottom:3px;border-radius:6px;font-size:.72rem;padding:0 .6rem;display:flex;align-items:center;color:var(--forest);font-weight:600;white-space:nowrap;overflow:hidden}
-.c1{background:var(--lime)} .c2{background:#8fd1a6} .c3{background:#6fae7a} .c4{background:#d8efb0} .c5{background:#4fae86;color:#fff}
+.c1{background:var(--lime)}.c2{background:#8fd1a6}.c3{background:#6fae7a}.c4{background:#d8efb0}.c5{background:#4fae86;color:#fff}
 .audio .clip{background:repeating-linear-gradient(90deg,#4fae86 0 3px,#2f7d5c 3px 6px);color:#fff}
 .playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:1.2rem;animation:scrub 4.5s cubic-bezier(.6,0,.3,1) .4s forwards}
 .playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:#fff}
 @keyframes scrub{to{left:calc(100% - 1.2rem)}}
-@media(prefers-reduced-motion:reduce){.playhead{animation:none;left:38%}}
 
-/* Prestations */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.2rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem;transition:transform .25s,border-color .25s}
 .card p{color:var(--muted);font-size:.97rem}
-.card ul{margin:.8rem 0 0 1.1rem;color:var(--muted);font-size:.93rem}
+.card h3::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--emerald);margin-bottom:.8rem}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:var(--moss)}}
 
-/* Réalisations */
-.works{background:var(--sage)}
-.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem;margin-top:2.2rem}
-.film{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .2s}
-.film:hover{transform:translateY(-3px)}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.fbtn{font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);padding:.4rem 1.1rem;border-radius:999px;transition:all .2s}
+.fbtn:hover{border-color:var(--emerald);color:var(--forest)}
+.fbtn[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin-top:1.8rem}
+.film{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
 .film:focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
-.thumb{position:relative;aspect-ratio:16/9;background:var(--forest)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(18,53,36,.85);display:grid;place-items:center}
+@media(hover:hover){.film:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(18,53,36,.16)}.film:hover img{transform:scale(1.05)}.film:hover .play{transform:scale(1.12)}}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--forest);overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(18,53,36,.85);display:grid;place-items:center;transition:transform .2s}
 .play::after{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
-.film .meta{padding:.9rem 1rem 1.1rem}
-.film .meta b{display:block;font-family:var(--display);font-size:1.05rem}
-.film .meta span{color:var(--muted);font-size:.9rem}
-.empty{border:2px dashed var(--moss);border-radius:14px;padding:2rem;color:var(--muted);grid-column:1/-1}
-.empty code{background:#fff;padding:.1rem .4rem;border-radius:5px}
-dialog{border:0;border-radius:16px;padding:0;width:min(960px,94vw);background:#000;overflow:hidden}
-dialog::backdrop{background:rgba(10,30,20,.8)}
-dialog iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
-.close{position:absolute;top:8px;right:8px;z-index:2;background:#fff;color:var(--forest);border:0;border-radius:999px;width:38px;height:38px;font-size:1.3rem;cursor:pointer}
+.badge{position:absolute;z-index:2;top:10px;left:10px;background:var(--lime);color:var(--forest);font-size:.75rem;font-weight:700;padding:.2rem .7rem;border-radius:999px}
+.meta{padding:.9rem 1rem 1.1rem}
+.meta b{display:block;font-family:var(--display);font-size:1.05rem}
+.meta small{color:var(--emerald);font-weight:600;font-size:.82rem}
+.meta p{color:var(--muted);font-size:.92rem;margin-top:.3rem}
+.empty{border:2px dashed var(--moss);border-radius:14px;padding:2rem;color:var(--muted);grid-column:1/-1;text-align:center}
+dialog{margin:auto;max-height:92vh;border:0;border-radius:16px;padding:0;width:min(960px,94vw);background:#000;overflow:visible}
+dialog::backdrop{background:rgba(10,30,20,.82)}
+dialog iframe{width:100%;aspect-ratio:16/9;border:0;display:block;border-radius:16px}
+.ext{position:absolute;left:0;top:calc(100% + 10px);color:#fff;font-size:.9rem}
+.close{position:absolute;top:-50px;right:0;z-index:2;background:#fff;color:var(--forest);border:0;border-radius:50%;width:40px;height:40px;font-size:1.4rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 
-/* Méthode */
+/* Carrousel des tarifs */
+.carousel{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.8rem .2rem 1rem;margin-top:1.6rem;max-width:780px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel::-webkit-scrollbar{display:none}
+.carousel .card{flex:0 0 min(350px,84%);scroll-snap-align:start;display:flex;flex-direction:column}
+.carousel .card .btn{margin-top:auto;text-align:center}
+.carousel .card.pop{border:2px solid var(--emerald)}
+.price{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--forest);margin:.3rem 0}
+.price small{display:block;font-size:.88rem;color:var(--muted);font-weight:500;font-family:var(--text)}
+.card ul{list-style:none;padding:0;margin:.8rem 0 1.3rem;color:var(--muted);font-size:.95rem}
+.card li{padding-left:1.5rem;position:relative;margin-bottom:.35rem}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--emerald);font-weight:700}
+.ctrl{display:flex;align-items:center;gap:1rem;margin-top:.4rem}
+.arrow{width:44px;height:44px;border-radius:50%;border:2px solid var(--forest);background:transparent;color:var(--forest);font-size:1.3rem;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.arrow:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.arrow:not(:disabled):hover{background:var(--forest);color:#fff}}
+.dots{display:flex;gap:.5rem}
+.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .25s}
+.dot[aria-current="true"]{background:var(--emerald);width:26px;border-radius:6px}
+.note{color:var(--muted);font-size:.9rem;margin-top:1.2rem}
+
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem;margin-top:2.2rem;counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;border-top:3px solid var(--emerald);padding-top:1rem}
 .steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:2rem;color:var(--emerald);display:block}
 .steps p{color:var(--muted);font-size:.95rem}
 
-/* FAQ */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:1.2rem;max-width:52ch}
+.who{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.who img{width:72px;height:72px;border-radius:18px;object-fit:cover;background:var(--forest)}
+.why{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.8rem}
+.why ul{list-style:none;padding:0;margin-top:.8rem}
+.why li{padding:.55rem 0 .55rem 1.7rem;position:relative;border-bottom:1px solid var(--line)}
+.why li:last-child{border:0}
+.why li::before{content:"✓";position:absolute;left:0;color:var(--emerald);font-weight:700}
+.quote span{display:block;margin-top:.8rem;color:var(--emerald);font-weight:600;font-size:.9rem}
+
 details{border-bottom:1px solid var(--line);padding:1rem 0}
 summary{cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.1rem}
 details p{color:var(--muted);margin-top:.6rem;max-width:62ch}
 
-/* Contact */
 .contact{background:var(--forest);color:#fff}
 .contact .lead{color:#b8d6c4}
-.reach{margin-top:1.8rem;display:grid;gap:.6rem;justify-items:start}
-.reach p{color:#b8d6c4}
-.reach .mail,.reach .disc{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,4vw,2rem);color:var(--lime);margin-bottom:.8rem;word-break:break-all}
-.reach .mail{text-decoration:underline;text-underline-offset:5px}
-section[id]{scroll-margin-top:64px}
-.contact{min-height:calc(100vh - 64px);display:flex;align-items:center}
-.contact .wrap{width:min(1080px,100% - 2.5rem)}
+.cgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;margin-top:1.8rem}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+form{display:grid;gap:1rem}
+label{font-weight:600;font-size:.92rem;display:block}
+input,select,textarea{width:100%;font:inherit;padding:.8rem 1rem;border-radius:10px;border:2px solid transparent;margin-top:.3rem;background:#f1f7ec;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+.contact .btn{background:var(--lime);border-color:var(--lime);color:var(--forest);justify-self:start}
+.contact .btn::before{background:#fff}
+.contact .btn.alt{background:transparent;color:#fff;border-color:#fff}
+.contact .btn.alt::before{background:#fff}
+@media(hover:hover){.contact .btn.alt:hover{color:var(--forest)}}
+.status{color:var(--lime);font-size:.9rem;min-height:1.4em}
+.direct{display:grid;gap:1.2rem;align-content:start}
+.direct .box{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:1.4rem}
+.direct p{color:#b8d6c4;margin-bottom:.7rem}
+.direct a,.direct b{font-family:var(--display);font-weight:800;color:var(--lime);word-break:break-all}
 footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 
-/* Panneau admin (visible avec ?admin) */
 #admin{display:none;margin-top:2rem;background:#fff;border:2px solid var(--moss);border-radius:14px;padding:1.2rem}
-#admin input{background:var(--sage);border:1px solid var(--line)}
-#admin textarea{background:var(--sage);border:1px solid var(--line);font-family:monospace;font-size:.85rem;height:120px}
+#admin input,#admin textarea{background:var(--sage);border:1px solid var(--line)}
+#admin textarea{height:110px;font-family:monospace;font-size:.82rem}
 #admin .row{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
-#admin .row input{flex:1 1 180px;margin:0}
+#admin .row input{flex:1 1 150px;margin:0}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .js .rv{opacity:1;transform:none;transition:none}
+ .btn,.btn::before,.film,.film img,.card,.play,.dot{transition:none}
+ .btn:hover,.btn:active,.film:hover,.card:hover{transform:none}
+ .playhead{animation:none;left:38%}
+}
 </style>
-  <link rel="icon" type="image/jpeg" href="https://cemaxoff.github.io/CemaxEditing/icon.png">
 </head>
 <body>
-
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" data-cfg="nom">CEMAX EDITING</a>
+    <a class="logo" href="#accueil" aria-label="Accueil">
+      <img data-logo alt="" onerror="this.style.display='none'">
+      <span data-cfg="nom">Cemax Editing</span>
+    </a>
     <nav>
+      <a href="#portfolio">Portfolio</a>
       <a href="#prestations">Prestations</a>
-      <a href="#realisations">Réalisations</a>
-      <a href="#methode">Méthode</a>
-      <a href="#faq">FAQ</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#apropos">À propos</a>
       <a class="btn" href="#contact">Devis gratuit</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <h1>Vos images brutes deviennent un film qui donne envie.</h1>
-      <p class="lead">Montage vidéo pour entreprises, commerçants et créateurs : présentations d'activité, publicités, aftermovies, vidéos pour les réseaux. Je m'occupe du rythme, de l'image et du son.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Demander un devis gratuit</a>
-        <a class="btn alt" href="#realisations">Voir les réalisations</a>
-      </div>
-      <div class="timeline" aria-hidden="true">
-        <div class="ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
-        <div class="track"><div class="clip c1" style="left:0;width:24%">Accroche</div><div class="clip c2" style="left:25%;width:30%">Présentation</div><div class="clip c3" style="left:56%;width:20%">Équipe</div><div class="clip c4" style="left:77%;width:23%">Plot Twist</div></div>
-        <div class="track"><div class="clip c5" style="left:10%;width:18%">Titre</div><div class="clip c5" style="left:48%;width:22%">Sous-titres</div><div class="clip c5" style="left:82%;width:16%">Logo</div></div>
-        <div class="track audio"><div class="clip" style="left:0;width:100%">Musique + voix off</div></div>
-        <div class="playhead"></div>
-      </div>
+<main>
+<section id="accueil" class="hero">
+  <div class="wrap">
+    <h1>Donnez vie à vos vidéos, marquez les esprits.</h1>
+    <p class="lead">Montage vidéo professionnel pour entreprises, créateurs et marques. Transformons vos images en vidéos captivantes qui valorisent votre activité.</p>
+    <div class="cta">
+      <a class="btn" href="#portfolio">Découvrir mes réalisations</a>
+      <a class="btn alt" href="#contact">Obtenir un devis gratuit</a>
     </div>
-  </section>
+    <div class="timeline" aria-hidden="true">
+      <div class="ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+      <div class="track"><div class="clip c1" style="left:0;width:24%">Accroche</div><div class="clip c2" style="left:25%;width:30%">Présentation</div><div class="clip c3" style="left:56%;width:20%">Équipe</div><div class="clip c4" style="left:77%;width:23%">Appel à l'action</div></div>
+      <div class="track"><div class="clip c5" style="left:10%;width:18%">Titre</div><div class="clip c5" style="left:48%;width:22%">Sous-titres</div><div class="clip c5" style="left:82%;width:16%">Logo</div></div>
+      <div class="track audio"><div class="clip" style="left:0;width:100%">Musique + voix off</div></div>
+      <div class="playhead"></div>
+    </div>
+  </div>
+</section>
 
-  <section id="prestations">
-    <div class="wrap">
-      <h2>Ce que je fais pour vous</h2>
-      <p class="lead">Vous filmez ou vous avez déjà vos rushes : je transforme le tout en vidéo propre, claire et efficace.</p>
-      <div class="grid">
-        <div class="card"><h3>Montage</h3><p>Choix des meilleurs plans, rythme, transitions, musique et voix off.</p><ul><li>Vidéos d'entreprise</li><li>Publicités et teasers</li><li>Aftermovies</li></ul></div>
-        <div class="card"><h3>Étalonnage</h3><p>Des couleurs cohérentes et soignées sur tous vos plans, pour une image professionnelle.</p></div>
-        <div class="card"><h3>Sous-titres et habillage</h3><p>Sous-titres, titres animés, logo et bandeaux à vos couleurs pour regarder sans le son.</p></div>
-        <div class="card"><h3>Formats réseaux</h3><p>Versions verticales et courtes pour YouTube Shorts, TikTok, Instagram, à partir d'un même film.</p></div>
+<section id="portfolio" class="sage">
+  <div class="wrap">
+    <h2 class="rv">Réalisations</h2>
+    <p class="lead rv">Cliquez sur une vidéo pour la regarder directement ici.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+    <div class="films" id="films"></div>
+    <div id="admin">
+      <h3>Ajouter une réalisation</h3>
+      <div class="row">
+        <input id="aUrl" placeholder="Lien YouTube ou Vimeo" aria-label="Lien">
+        <input id="aClient" placeholder="Client" aria-label="Client">
+        <input id="aCat" placeholder="Catégorie" aria-label="Catégorie">
+        <button class="btn" type="button" id="aAdd">Ajouter</button>
       </div>
+      <textarea id="aOut" readonly aria-label="Code à copier"></textarea>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="realisations" class="works">
-    <div class="wrap">
-      <h2>Réalisations</h2>
-      <p class="lead">Cliquez sur une vidéo pour la lancer.</p>
-      <div class="films" id="films"></div>
+<section id="prestations">
+  <div class="wrap">
+    <h2 class="rv">Ce que je fais pour vous</h2>
+    <p class="lead rv">Vous avez vos images : je les transforme en vidéo propre, claire et professionnelle.</p>
+    <div class="grid" id="services"></div>
+  </div>
+</section>
 
-      <div id="admin">
-        <h3>Ajouter une réalisation</h3>
-        <p class="lead" style="font-size:.95rem">Colle un lien YouTube ou Vimeo : la miniature et le titre se chargent tout seuls. Pour que la vidéo reste pour tout le monde, copie la ligne générée dans la liste <code>VIDEOS</code> du fichier.</p>
-        <div class="row">
-          <input id="aUrl" placeholder="Lien de la vidéo" aria-label="Lien de la vidéo">
-          <input id="aClient" placeholder="Client (facultatif)" aria-label="Client">
-          <button class="btn" type="button" id="aAdd">Ajouter</button>
-        </div>
-        <textarea id="aOut" readonly aria-label="Code à copier"></textarea>
-      </div>
+<section id="tarifs" class="sage">
+  <div class="wrap">
+    <h2 class="rv">Tarifs</h2>
+    <p class="lead rv">Prix indicatifs. Fais glisser les cartes ou utilise les flèches.</p>
+    <div class="carousel" id="carousel" tabindex="0" aria-label="Forfaits"></div>
+    <div class="ctrl">
+      <button class="arrow" id="prev" type="button" aria-label="Forfait précédent">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" id="next" type="button" aria-label="Forfait suivant">→</button>
     </div>
-  </section>
+    <p class="note">Le devis final dépend de la durée et du nombre de plans.</p>
+  </div>
+</section>
 
-  <section id="methode">
-    <div class="wrap">
-      <h2>Comment ça se passe</h2>
-      <ol class="steps">
-        <li><h3>Échange</h3><p>On définit l'objectif, le public et la durée de la vidéo.</p></li>
-        <li><h3>Envoi des rushes</h3><p>Vous m'envoyez vos images, logo et musique éventuelle.</p></li>
-        <li><h3>Première version</h3><p>Je monte et vous recevez un lien pour la visionner.</p></li>
-        <li><h3>Retouches et livraison</h3><p>Je corrige selon vos retours puis je livre dans tous les formats voulus.</p></li>
-      </ol>
+<section id="methode">
+  <div class="wrap">
+    <h2 class="rv">Comment ça se passe</h2>
+    <ol class="steps rv">
+      <li><h3>Échange</h3><p>On définit l'objectif, le public et la durée de la vidéo.</p></li>
+      <li><h3>Envoi des rushes</h3><p>Vous m'envoyez vos images, votrd logo et votre musique éventuelle.</p></li>
+      <li><h3>Première version</h3><p>Je monte et vous recevez un lien pour la visionner.</p></li>
+      <li><h3>Retouches et livraison</h3><p>Je corrige selon vos retours puis je livre dans les formats voulus.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="apropos" class="sage">
+  <div class="wrap about">
+    <div class="rv">
+      <div class="who"><img data-logo alt="" onerror="this.style.display='none'"><h2 style="margin:0">À propos</h2></div>
+      <p data-about></p>
+      <a class="btn" href="#contact">Parlons de votre projet</a>
     </div>
-  </section>
+    <div class="why rv">
+      <h3>Pourquoi choisir <span data-cfg="nom">Cemax Editing</span> ?</h3>
+      <ul id="why"></ul>
+    </div>
+  </div>
+</section>
 
-  <section id="faq" style="background:var(--sage)">
-    <div class="wrap">
-      <h2>Questions fréquentes</h2>
-      <details><summary>Combien coûte un montage ?</summary><p>Cela dépend de la durée, du nombre de plans et des options. Envoyez-moi votre projet, le devis est gratuit.</p></details>
-      <details><summary>Quel délai prévoir ?</summary><p>En général quelques jours pour une première version. Je vous confirme le délai exact dans le devis.</p></details>
-      <details><summary>Comment je vous envoie mes images ?</summary><p>Par lien de transfert (Drive, WeTransfer…). Je m'adapte à ce qui vous est le plus simple.</p></details>
+<section id="avis" hidden>
+  <div class="wrap">
+    <h2 class="rv">Ils m'ont fait confiance</h2>
+    <div class="grid" id="reviews"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="rv">Questions fréquentes</h2>
+    <div class="rv">
+      <details><summary>Combien coûte un montage ?</summary><p>Cela dépend de la durée, du nombre de plans et des options. Regardez les forfaits ou envoyez-moi votee projet : le devis est gratuit.</p></details>
+      <details><summary>Quel délai prévoir ?</summary><p>En général quelques jours pour une première version. Je confirme le délai exact dans le devis.</p></details>
+      <details><summary>Comment j'envoie mes images ?</summary><p>Par lien de transfert (Drive, WeTransfer…). Je m'adapte à ce qui est le plus simple pour toi.</p></details>
       <details><summary>Combien de modifications sont possibles ?</summary><p>Des retouches sont incluses après la première version. Le nombre est précisé dans le devis.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Parlons de votre vidéo</h2>
-      <p class="lead">Décrivez votre projet en quelques lignes, je vous réponds avec un devis gratuit.</p>
-      <div class="reach">
-        <p>Envoyez-moi votre projet à cette adresse mail :</p>
-        <a class="mail" id="mailLink" href="mailto:cemaxoffyt@gmail.com">cemaxoffyt@gmail.com</a>
-        <p>ou ajoutez-moi en MP sur Discord :</p>
-        <p class="disc" id="discord">cemax_off</p>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 class="rv">Demander un devis gratuit</h2>
+    <p class="lead rv">Décrivez votre projet, je vous réponds avec un devis.</p>
+    <div class="cgrid rv">
+      <form id="form">
+        <label>Nom<input name="n" required autocomplete="name"></label>
+        <label>Adresse e-mail<input name="e" type="email" required autocomplete="email"></label>
+        <label>Type de montage<select name="t" id="type"></select></label>
+        <label>Description du projet<textarea name="m" rows="5" required placeholder="Durée, style, date souhaitée…"></textarea></label>
+        <button class="btn" type="submit">Envoyer ma demande</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+      <div class="direct">
+        <div class="box"><p>Par e-mail</p><a id="mailLink" href="#"></a></div>
+        <div class="box"><p>Sur Discord</p><b id="discord"></b><br><br><button class="btn alt" type="button" id="copyDiscord">Copier mon pseudo</button></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer>© <span id="year"></span> <span data-cfg="nom">Cemax Editing</span> · Montage vidéo · <a href="mailto:cemaxoffyt@gmail.com" data-mail>cemaxoffyt@gmail.com</a></footer>
-
+<footer>© <span id="year"></span> <span data-cfg="nom">Cemax Editing</span> · Montage vidéo</footer>
 <dialog id="player"><button class="close" aria-label="Fermer la vidéo">×</button></dialog>
 
 <script>
@@ -239,101 +319,185 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 const CONFIG = {
   nom: "Cemax Editing",
   email: "cemaxoffyt@gmail.com",
-  discord: "cemax_off"
+  discord: "cemax_off",
+  logo: "https://cemaxoff.github.io/CemaxEditing/icon.png"
 };
 
-/* Colle ici les liens de tes vidéos (YouTube, YouTube Shorts ou Vimeo).
-   Miniature et titre se chargent automatiquement.
-   Exemples :
-   "https://www.youtube.com/watch?v=XXXXXXXXXXX",
-   { url: "https://youtu.be/XXXXXXXXXXX", client: "Boulangerie Martin" },
-*/
+/* Réalisations : colle un lien YouTube / Shorts / Vimeo.
+   Facultatif : client, titre, desc (description), cat (catégorie), best:true (à la une).
+   Exemple : { url:"https://youtu.be/XXXXXXXXXXX", client:"Nom", cat:"Gaming", desc:"Courte description", best:true }, */
 const VIDEOS = [
   "https://share.google/oBHmqHHXK6VtJad5b",
-  { url: "https://youtu.be/pLH8dAqCz00", client: "Thibault_Gaming" },
+  { url: "https://youtu.be/pLH8dAqCz00", client: "Thibault_Gaming", cat: "Gaming", best: true },
+];
+
+const SERVICES = [
+  ["Montage vidéo","Choix des meilleurs plans, rythme, transitions, musique et voix off."],
+  ["Étalonnage","Des couleurs cohérentes et soignées pour une image professionnelle."],
+  ["Motion design","Titres animés, logo animé, bandeaux et habillage à vos couleurs."],
+  ["Sous-titres","Sous-titres dynamiques pour regarder sans le son."],
+  ["Publicités","Vidéos courtes et percutantes pour vendre un produit ou un service."],
+  ["Réseaux sociaux","Formats verticaux pour YouTube Shorts, TikTok et Instagram."]
+];
+
+/* Prix indicatifs : MODIFIE-LES avec tes vrais tarifs. Ajoute autant de forfaits que tu veux. */
+const PRICES = [
+  { nom:"Essentiel", type:"Montage vidéo", prix:"À partir de 2 €", sous:"vidéo courte", liste:["Jusqu'à 1 min","Montage + musique","1 retouche"] },
+  { nom:"Pro", type:"Montage vidéo", prix:"À partir de 5 €", sous:"vidéo standard", liste:["Jusqu'à 5 min","Étalonnage + sous-titres","Motion design simple","5 retouches"], pop:true },
+  { nom:"Sur mesure", type:"Autre", prix:"Sur devis", sous:"projet complet", liste:["Aftermovie, publicité…","Motion design avancé","Retouches adaptées"] }
+];
+
+const ABOUT = "Je m'appelle Cemax, monteur vidéo passionné. Je transforme vos images en vidéos dynamiques et soignées, pour les entreprises comme pour les créateurs. J’ai notamment monté des vidéos pour deux chaînes YouTube et je suis encore le monteur d’une, je suis jeune mais déjà plus de 3 ans d'expérience dans le domaine. Si vous me choisissez vous ne le regretterez pas et m’aiderez énormément.";
+const WHY = ["Montage soigné, rythme travaillé","Communication simple et réponse rapide","Devis gratuit et prix clairs","Retouches incluses après la première version"];
+
+/* Avis clients : ajoute de vrais avis pour afficher la section.
+   Exemple : { texte:"Super travail !", auteur:"Nom, activité" } */
+const AVIS = [
+  { texte:"Il est encore mon monteur et le restera pendant longtemps je pense.", auteur:"Thibault_Gaming, YouTuber")
 ];
 /* ============ FIN ============ */
 
+document.documentElement.classList.add("js");
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 document.querySelectorAll('[data-cfg="nom"]').forEach(e => e.textContent = CONFIG.nom);
-document.querySelectorAll('[data-mail]').forEach(e => { e.href = "mailto:" + CONFIG.email; e.textContent = CONFIG.email; });
-document.getElementById("mailLink").href = "mailto:" + CONFIG.email;
-document.getElementById("mailLink").textContent = CONFIG.email;
-document.getElementById("discord").textContent = CONFIG.discord;
-document.getElementById("year").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-logo]").forEach(i => i.src = CONFIG.logo);
+$("mailLink").href = "mailto:" + CONFIG.email; $("mailLink").textContent = CONFIG.email;
+$("discord").textContent = CONFIG.discord;
+$("year").textContent = new Date().getFullYear();
+document.querySelector("[data-about]").textContent = ABOUT;
 
+/* Prestations, atouts, avis */
+const typeSel = $("type");
+SERVICES.forEach(s => {
+  const c = el("div","card rv"); c.append(el("h3",null,s[0]), el("p",null,s[1])); $("services").append(c);
+  typeSel.append(new Option(s[0], s[0]));
+});
+typeSel.append(new Option("Autre", "Autre"));
+WHY.forEach(w => $("why").append(el("li",null,w)));
+if (AVIS.length){ $("avis").hidden = false; AVIS.forEach(a => { const c = el("div","card rv quote"); c.append(el("p",null,"“" + a.texte + "”"), el("span",null,a.auteur)); $("reviews").append(c); }); }
+
+/* Carrousel des tarifs */
+const car = $("carousel"), prev = $("prev"), next = $("next"), dots = $("dots");
+PRICES.forEach((p, i) => {
+  const c = el("div","card" + (p.pop ? " pop" : ""));
+  const ul = el("ul"); p.liste.forEach(x => ul.append(el("li",null,x)));
+  const pr = el("div","price",p.prix); if (p.sous) pr.append(el("small",null,p.sous));
+  const a = el("a","btn" + (p.pop ? "" : " alt"),"Demander ce forfait"); a.href = "#contact";
+  a.addEventListener("click", () => { if ([...typeSel.options].some(o => o.value === p.type)) typeSel.value = p.type; });
+  c.append(el("h3",null,p.nom), pr, ul, a); car.append(c);
+  const d = el("button","dot"); d.type = "button"; d.setAttribute("aria-label","Forfait " + (i+1));
+  d.addEventListener("click", () => goTo(i)); dots.append(d);
+});
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goTo(i){ const c = car.children[Math.max(0, Math.min(PRICES.length-1, i))]; car.scrollTo({ left:c.offsetLeft - car.offsetLeft, behavior: reduce ? "auto" : "smooth" }); }
+function idx(){ let best = 0, d = 1e9; [...car.children].forEach((c,i) => { const x = Math.abs(c.offsetLeft - car.offsetLeft - car.scrollLeft); if (x < d){ d = x; best = i; } }); return best; }
+function sync(){
+  const i = idx(), end = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4;
+  [...dots.children].forEach((d,k) => d.setAttribute("aria-current", String(k === (end ? PRICES.length-1 : i))));
+  prev.disabled = car.scrollLeft <= 4; next.disabled = end;
+}
+prev.addEventListener("click", () => goTo(idx() - 1));
+next.addEventListener("click", () => goTo(idx() + 1));
+car.addEventListener("scroll", () => requestAnimationFrame(sync), { passive:true });
+car.addEventListener("keydown", e => { if (e.key === "ArrowRight"){ e.preventDefault(); goTo(idx()+1); } if (e.key === "ArrowLeft"){ e.preventDefault(); goTo(idx()-1); } });
+addEventListener("resize", sync); sync();
+
+/* Vidéos */
 function parse(url){
   url = String(url).trim();
   let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
-  if (m) return { id:m[1], embed:"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&rel=0", thumb:"https://img.youtube.com/vi/"+m[1]+"/hqdefault.jpg", url };
+  if (m) return { embed:"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&rel=0", thumb:"https://img.youtube.com/vi/"+m[1]+"/maxresdefault.jpg", fb:"https://img.youtube.com/vi/"+m[1]+"/hqdefault.jpg", url };
   m = url.match(/vimeo\.com\/(?:.*\/)?(\d+)/);
-  if (m) return { id:m[1], embed:"https://player.vimeo.com/video/"+m[1]+"?autoplay=1", thumb:"", url };
+  if (m) return { embed:"https://player.vimeo.com/video/"+m[1]+"?autoplay=1", thumb:"", url };
   return null;
 }
-
-const films = document.getElementById("films");
-const dlg = document.getElementById("player");
+const films = $("films"), dlg = $("player");
+const norm = x => typeof x === "string" ? { url:x } : x;
+let current = "Tout";
 
 function card(item){
-  const v = parse(item.url);
-  if (!v) return null;
-  const b = document.createElement("button");
-  b.className = "film"; b.type = "button";
-  b.innerHTML = '<div class="thumb"><img alt="" loading="lazy"><span class="play"></span></div><div class="meta"><b></b><span></span></div>';
-  const img = b.querySelector("img"), t = b.querySelector("b"), s = b.querySelector("span.x") || b.querySelector(".meta span");
+  const v = parse(item.url); if (!v) return null;
+  const b = el("button","film"); b.type = "button";
+  const th = el("div","thumb"), img = el("img"); img.alt = "";
+  img.onerror = () => { if (v.fb && img.src !== v.fb) img.src = v.fb; };
+  img.onload = () => { if (img.naturalWidth && img.naturalWidth <= 120 && v.fb) img.src = v.fb; };
   img.src = v.thumb;
-  t.textContent = item.titre || "Réalisation";
-  s.textContent = item.client || "";
-  b.setAttribute("aria-label", "Lire : " + t.textContent);
-  b.addEventListener("click", () => openPlayer(v.embed));
-  // Titre et miniature automatiques
-  fetch("https://noembed.com/embed?url=" + encodeURIComponent(v.url))
-    .then(r => r.json()).then(d => {
-      if (!item.titre && d.title) { t.textContent = d.title; b.setAttribute("aria-label", "Lire : " + d.title); }
-      if (!v.thumb && d.thumbnail_url) img.src = d.thumbnail_url;
-    }).catch(() => {});
+  th.append(img, el("span","play")); if (item.best) th.append(el("span","badge","À la une"));
+  const meta = el("div","meta"), t = el("b",null,item.titre || "Réalisation");
+  meta.append(t, el("small",null,[item.client,item.cat].filter(Boolean).join(" · "))); if (item.desc) meta.append(el("p",null,item.desc));
+  b.append(th, meta);
+  b.setAttribute("aria-label","Lire la vidéo : " + t.textContent);
+  b.addEventListener("click", () => openPlayer(v.embed, v.url));
+  fetch("https://noembed.com/embed?url=" + encodeURIComponent(v.url)).then(r => r.json()).then(d => {
+    if (!item.titre && d.title) t.textContent = d.title;
+    if (!v.thumb && d.thumbnail_url) img.src = d.thumbnail_url;
+  }).catch(() => {});
   return b;
 }
-
-function openPlayer(src){
+function openPlayer(src, watch){
   const f = document.createElement("iframe");
+  f.referrerPolicy = "strict-origin-when-cross-origin";
   f.src = src; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.title = "Lecteur vidéo";
-  dlg.appendChild(f); dlg.showModal();
+  dlg.append(f);
+  const a = el("a","ext","Ouvrir sur YouTube / Vimeo ↗"); a.href = watch; a.target = "_blank"; a.rel = "noopener";
+  dlg.append(a); dlg.showModal();
 }
-function closePlayer(){ dlg.close(); dlg.querySelectorAll("iframe").forEach(f => f.remove()); }
+function closePlayer(){ dlg.close(); dlg.querySelectorAll("iframe,.ext").forEach(f => f.remove()); }
 dlg.querySelector(".close").addEventListener("click", closePlayer);
 dlg.addEventListener("click", e => { if (e.target === dlg) closePlayer(); });
 dlg.addEventListener("cancel", () => setTimeout(closePlayer));
 
 const admin = new URLSearchParams(location.search).has("admin");
 function stored(){ try { return JSON.parse(localStorage.getItem("videos") || "[]"); } catch(e){ return []; } }
-const norm = x => typeof x === "string" ? { url:x } : x;
-
 function render(){
+  const list = VIDEOS.map(norm).concat(admin ? stored() : []).filter(i => parse(i.url)).sort((a,b) => (b.best?1:0) - (a.best?1:0));
+  const cats = [...new Set(list.map(i => i.cat).filter(Boolean))];
+  const fl = $("filters"); fl.innerHTML = "";
+  if (cats.length > 1) ["Tout"].concat(cats).forEach(c => {
+    const b = el("button","fbtn",c); b.type = "button"; b.setAttribute("aria-pressed", String(c === current));
+    b.addEventListener("click", () => { current = c; render(); }); fl.append(b);
+  });
+  else current = "Tout";
   films.innerHTML = "";
-  const list = VIDEOS.map(norm).concat(admin ? stored() : []);
-  const nodes = list.map(card).filter(Boolean);
-  if (!nodes.length){
-    films.innerHTML = '<div class="empty">Les réalisations arrivent bientôt. Ajoutez vos liens dans la liste <code>VIDEOS</code> du fichier <code>index.html</code>.</div>';
-    return;
-  }
-  nodes.forEach(n => films.appendChild(n));
+  const shown = list.filter(i => current === "Tout" || i.cat === current);
+  if (!shown.length){ films.append(el("div","empty","Les réalisations arrivent bientôt.")); return; }
+  shown.forEach(i => { const c = card(i); if (c) films.append(c); });
 }
-
 if (admin){
-  document.getElementById("admin").style.display = "block";
-  const out = document.getElementById("aOut");
-  const refresh = () => { out.value = stored().map(x => '  { url: "' + x.url + '"' + (x.client ? ', client: "' + x.client.replace(/"/g,"'") + '"' : '') + ' },').join("\n"); };
-  document.getElementById("aAdd").addEventListener("click", () => {
-    const u = document.getElementById("aUrl"), c = document.getElementById("aClient");
-    if (!parse(u.value)) { u.setCustomValidity("Lien YouTube ou Vimeo non reconnu"); u.reportValidity(); u.setCustomValidity(""); return; }
-    const l = stored(); l.push({ url:u.value.trim(), client:c.value.trim() });
+  $("admin").style.display = "block";
+  const out = $("aOut");
+  const refresh = () => { out.value = stored().map(x => '  { url: "' + x.url + '"' + (x.client ? ', client: "' + x.client.replace(/"/g,"'") + '"' : '') + (x.cat ? ', cat: "' + x.cat.replace(/"/g,"'") + '"' : '') + ' },').join("\n"); };
+  $("aAdd").addEventListener("click", () => {
+    const u = $("aUrl");
+    if (!parse(u.value)){ u.setCustomValidity("Lien YouTube ou Vimeo non reconnu"); u.reportValidity(); u.setCustomValidity(""); return; }
+    const l = stored(); l.push({ url:u.value.trim(), client:$("aClient").value.trim(), cat:$("aCat").value.trim() });
     try { localStorage.setItem("videos", JSON.stringify(l)); } catch(e){}
-    u.value = c.value = ""; refresh(); render();
+    u.value = $("aClient").value = $("aCat").value = ""; refresh(); render();
   });
   refresh();
 }
 render();
 
+/* Formulaire : ouvre l'application mail avec le message prérempli */
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  const body = "Nom : " + f.n.value + "\nE-mail : " + f.e.value + "\nType de montage : " + f.t.value + "\n\n" + f.m.value;
+  location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Demande de devis : " + f.t.value) + "&body=" + encodeURIComponent(body);
+  $("status").textContent = "Ton application mail s'ouvre : il ne reste qu'à envoyer le message.";
+});
+$("copyDiscord").addEventListener("click", () => {
+  const done = () => { $("copyDiscord").textContent = "Pseudo copié ✓"; };
+  if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.discord).then(done).catch(() => {}); else done();
+});
+
+/* Apparition au défilement */
+const rv = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold:.12 });
+  rv.forEach(n => io.observe(n));
+} else rv.forEach(n => n.classList.add("in"));
 </script>
 </body>
 </html>
