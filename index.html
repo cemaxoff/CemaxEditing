@@ -333,7 +333,7 @@ const LEGAL = {
   editeur: "CemaxEditing",     /* ex : Prénom Nom, ou nom de ton entreprise */
   statut: "Freelance",      /* ex : Entrepreneur individuel (micro-entreprise) */
   siret: "",       /* ex : 123 456 789 00012 (laisse vide si tu n'as pas encore de SIRET) */
-  adresse: "Saint-Etienne, France",     /* adresse postale, ou la ville + le pays si tu préfères */
+  adresse: "France",     /* adresse postale, ou la ville + le pays si tu préfères */
   directeur: "CemaxEditing"    /* en général : toi-même (même nom que l'éditeur) */
 };
 /* ============ FIN ============ */
@@ -474,7 +474,6 @@ function legalContent(kind){
     h("Mentions légales","h2");
     h("Éditeur du site");
     add("Le site ", CONFIG.nom, " est édité par : ", miss(LEGAL.editeur), ".");
-    add("Statut : ", miss(LEGAL.statut), ". SIRET : ", miss(LEGAL.siret), ".");
     add("Adresse : ", miss(LEGAL.adresse), ".");
     add("Contact : ", CONFIG.email, " ou Discord : ", CONFIG.discord, ".");
     h("Directeur de la publication");
