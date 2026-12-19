@@ -136,6 +136,15 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 #admin .row{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
 #admin .row input{flex:1 1 150px;margin:0}
 
+.lk{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lk:hover{color:var(--emerald)}
+.lk:focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
+dialog.sheet{background:#fff;color:var(--ink);overflow:auto;padding:1.6rem 1.8rem 2rem;max-width:760px}
+.sheet .close{position:static;float:right;box-shadow:none;background:var(--forest);color:#fff}
+.sheet h2{font-size:1.6rem;margin-bottom:1rem}
+.sheet h3{margin:1.4rem 0 .3rem;font-size:1.05rem}
+.sheet p{color:var(--muted);font-size:.95rem;margin-bottom:.6rem}
+.sheet .todo{background:#fff3cd;color:#664d03;padding:0 .3rem;border-radius:4px}
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
@@ -278,7 +287,8 @@ footer{padding:1.6rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 </section>
 </main>
 
-<footer>© <span id="year"></span> <span data-cfg="nom">Cemax Editing</span> · Montage vidéo</footer>
+<footer>© <span id="year"></span> <span data-cfg="nom">Cemax Editing</span> · Montage vidéo · <button class="lk" type="button" data-legal="mentions">Mentions légales</button> · <button class="lk" type="button" data-legal="privacy">Confidentialité</button></footer>
+<dialog id="legal" class="sheet" aria-label="Informations légales"><button class="close" type="button" aria-label="Fermer">×</button><div id="legalBody"></div></dialog>
 <dialog id="player"><button class="close" aria-label="Fermer la vidéo">×</button></dialog>
 
 <script>
@@ -305,18 +315,27 @@ const VIDEOS = [
 const SERVICES = [
   ["Montage vidéo","Choix des meilleurs plans, rythme, transitions, musique et voix off."],
   ["Étalonnage","Des couleurs cohérentes et soignées pour une image professionnelle."],
-  ["Motion design","Titres animés, logo animé, bandeaux et habillage à tes couleurs."],
+  ["Motion design","Titres animés, logo animé, bandeaux et habillage à vos couleurs."],
   ["Sous-titres","Sous-titres dynamiques pour regarder sans le son."],
   ["Publicités","Vidéos courtes et percutantes pour vendre un produit ou un service."],
   ["Réseaux sociaux","Formats verticaux pour YouTube Shorts, TikTok et Instagram."]
 ];
 
-const ABOUT = "Cemax Editing est un projet indépendant dédié au montage vidéo et à la création de contenus promotionnels. Passionné par l'univers audiovisuel et la postproduction, je mets mes compétences au service des entreprises, des commerces et des créateurs souhaitant valoriser leur activité grâce à des vidéos soignées et dynamiques.Chaque projet est abordé avec attention, de la compréhension de vos besoins jusqu'à la livraison finale. <br> <br> Mon objectif : proposer un montage adapté à votre identité, avec une attention particulière portée au rythme, à la musique, au sound design et à la cohérence visuelle. <br> Cemax Editing : votre projet, monté avec passion et exigence.";
+const ABOUT = "Cemax Editing est un projet indépendant dédié au montage vidéo et à la création de contenus promotionnels. Passionné par l'univers audiovisuel et la postproduction, je mets mes compétences au service des entreprises, des commerces et des créateurs souhaitant valoriser leur activité grâce à des vidéos soignées et dynamiques. Chaque projet est abordé avec attention, de la compréhension de vos besoins jusqu'à la livraison finale.<br><br>Mon objectif : proposer un montage adapté à votre identité, avec une attention particulière portée au rythme, à la musique, au sound design et à la cohérence visuelle.<br>Cemax Editing : votre projet, monté avec passion et exigence.";
 const WHY = ["Une approche personnalisée : chaque montage est adapté à l'identité de votre entreprise.","Une communication simple : échanges directs et suivi du projet.","Un travail soigné : attention portée au rythme, à la musique et aux détails.","Une offre accessible : des prestations adaptées aux besoins des petites entreprises."];
 
 /* Avis clients : ajoute de vrais avis pour afficher la section.
    Exemple : { texte:"Super travail !", auteur:"Nom, activité" } */
 const AVIS = [];
+/* Mentions légales : COMPLÈTE ces informations (ne laisse rien d'inventé).
+   Tant qu'un champ est vide, "[à compléter]" s'affiche en jaune sur le site. */
+const LEGAL = {
+  editeur: "CemaxEditing",     /* ex : Prénom Nom, ou nom de ton entreprise */
+  statut: "Freelance",      /* ex : Entrepreneur individuel (micro-entreprise) */
+  siret: "",       /* ex : 123 456 789 00012 (laisse vide si tu n'as pas encore de SIRET) */
+  adresse: "Saint-Etienne, France",     /* adresse postale, ou la ville + le pays si tu préfères */
+  directeur: "CemaxEditing"    /* en général : toi-même (même nom que l'éditeur) */
+};
 /* ============ FIN ============ */
 
 document.documentElement.classList.add("js");
@@ -330,7 +349,7 @@ $("mailTxt").textContent = CONFIG.email;
 $("mailLink").href = gmail("Demande de devis montage vidéo", "");
 $("discord").textContent = CONFIG.discord;
 $("year").textContent = new Date().getFullYear();
-document.querySelector("[data-about]").textContent = ABOUT;
+ABOUT.split(/<br\s*\/?>/).forEach((t, i) => { const a = document.querySelector("[data-about]"); if (i) a.append(document.createElement("br")); a.append(document.createTextNode(t)); });
 
 /* Prestations, atouts, avis */
 const typeSel = $("type");
@@ -346,7 +365,7 @@ if (AVIS.length){ $("avis").hidden = false; AVIS.forEach(a => { const c = el("di
 function parse(url){
   url = String(url).trim();
   let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
-  if (m) return { embed:"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&rel=0", thumb:"https://img.youtube.com/vi/"+m[1]+"/maxresdefault.jpg", fb:"https://img.youtube.com/vi/"+m[1]+"/hqdefault.jpg", url };
+  if (m) return { embed:"https://www.youtube-nocookie.com/embed/"+m[1]+"?autoplay=1&rel=0", thumb:"https://img.youtube.com/vi/"+m[1]+"/maxresdefault.jpg", fb:"https://img.youtube.com/vi/"+m[1]+"/hqdefault.jpg", url };
   m = url.match(/vimeo\.com\/(?:.*\/)?(\d+)/);
   if (m) return { embed:"https://player.vimeo.com/video/"+m[1]+"?autoplay=1", thumb:"", url };
   return null;
@@ -442,6 +461,52 @@ $("copyDiscord").addEventListener("click", () => {
   const done = () => { $("copyDiscord").textContent = "Pseudo copié ✓"; };
   if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.discord).then(done).catch(() => {}); else done();
 });
+
+/* Mentions légales et confidentialité */
+const legalDlg = $("legal"), legalBody = $("legalBody");
+const miss = v => v ? document.createTextNode(v) : Object.assign(el("span","todo","[à compléter]"));
+function para(parts){ const p = el("p"); parts.forEach(x => p.append(typeof x === "string" ? document.createTextNode(x) : x)); return p; }
+function legalContent(kind){
+  const f = document.createDocumentFragment();
+  const h = (t, tag) => f.append(el(tag || "h3", null, t));
+  const add = (...parts) => f.append(para(parts));
+  if (kind === "mentions"){
+    h("Mentions légales","h2");
+    h("Éditeur du site");
+    add("Le site ", CONFIG.nom, " est édité par : ", miss(LEGAL.editeur), ".");
+    add("Statut : ", miss(LEGAL.statut), ". SIRET : ", miss(LEGAL.siret), ".");
+    add("Adresse : ", miss(LEGAL.adresse), ".");
+    add("Contact : ", CONFIG.email, " ou Discord : ", CONFIG.discord, ".");
+    h("Directeur de la publication");
+    add(miss(LEGAL.directeur), ".");
+    h("Hébergeur");
+    add("Le site est hébergé par GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (github.com).");
+    h("Propriété intellectuelle");
+    add("Le design et les textes de ce site appartiennent à son éditeur. Les vidéos présentées sont des réalisations de montage : les images, musiques et marques qu'elles contiennent restent la propriété de leurs auteurs ou de leurs clients. Toute reproduction du site sans autorisation est interdite.");
+    h("Responsabilité");
+    add("L'éditeur s'efforce de fournir des informations exactes mais ne peut garantir l'absence d'erreur. Les liens vers des sites tiers (YouTube, Vimeo, Discord…) n'engagent pas sa responsabilité.");
+  } else {
+    h("Politique de confidentialité","h2");
+    h("Données collectées");
+    add("Quand vous remplissez le formulaire de devis, je reçois votre nom, votre adresse e-mail, le type de montage choisi et votre message. Aucune autre donnée n'est demandée.");
+    h("Pourquoi ces données ?");
+    add("Uniquement pour répondre à votre demande de devis et, si vous y donnez suite, pour réaliser la prestation. Elles ne sont ni vendues ni utilisées pour de la publicité.");
+    h("Qui les reçoit ?");
+    add(CONFIG.nom, " (", miss(LEGAL.editeur), ") et le service Formspree, qui transmet le formulaire par e-mail (formspree.io, États-Unis). Si vous écrivez directement par e-mail ou sur Discord, ces services traitent aussi votre message.");
+    h("Durée de conservation");
+    add("Vos données sont conservées le temps nécessaire au traitement de votre demande, puis supprimées au plus tard 3 ans après le dernier contact.");
+    h("Vos droits");
+    add("Vous pouvez demander à accéder à vos données, les corriger, les supprimer ou vous opposer à leur utilisation en écrivant à ", CONFIG.email, ". Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).");
+    h("Cookies et services tiers");
+    add("Ce site ne dépose pas de cookies de suivi ni de publicité. Les vidéos sont lues avec YouTube en mode sans cookies (youtube-nocookie.com) ou Vimeo, uniquement quand vous cliquez dessus. Le site charge aussi des polices depuis Google Fonts, des miniatures depuis YouTube, et le titre des vidéos via noembed.com : ces services peuvent recevoir votre adresse IP.");
+  }
+  return f;
+}
+document.querySelectorAll("[data-legal]").forEach(b => b.addEventListener("click", () => {
+  legalBody.replaceChildren(legalContent(b.dataset.legal)); legalDlg.showModal(); legalDlg.scrollTop = 0;
+}));
+legalDlg.querySelector(".close").addEventListener("click", () => legalDlg.close());
+legalDlg.addEventListener("click", e => { if (e.target === legalDlg) legalDlg.close(); });
 
 /* Apparition au défilement */
 const rv = document.querySelectorAll(".rv");
